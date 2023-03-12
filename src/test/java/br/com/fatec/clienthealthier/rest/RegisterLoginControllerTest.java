@@ -1,23 +1,14 @@
 package br.com.fatec.clienthealthier.rest;
 
-import br.com.fatec.clienthealthier.ClienthealthierApplication;
 import br.com.fatec.clienthealthier.advices.UserAdvice;
 import br.com.fatec.clienthealthier.advices.UserNotFoundException;
 import br.com.fatec.clienthealthier.model.User;
-import br.com.fatec.clienthealthier.repository.UserRepository;
 import br.com.fatec.clienthealthier.service.UserService;
 import com.google.gson.Gson;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.*;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
-import org.springframework.test.context.TestPropertySource;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
-import org.springframework.test.web.client.match.MockRestRequestMatchers;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
@@ -25,12 +16,14 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import java.nio.charset.StandardCharsets;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 
 class RegisterLoginControllerTest {
 
     @InjectMocks
+    @Spy
     private RegisterLoginController controller;
 
     @Mock
