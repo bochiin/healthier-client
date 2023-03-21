@@ -82,12 +82,17 @@ class RegisterLoginControllerTest {
         String senha = "andre123";
 
         User user = new User();
-        user.setName("André");
-        user.setSurname("Daniel");
         user.setEmail(email);
         user.setPassword(senha);
 
-        Mockito.when(userService.findUserByEmailAndPassword(email, senha)).thenReturn(user);
+        User expected = new User();
+        expected.setId(1L);
+        expected.setName("André");
+        expected.setSurname("Daniel");
+        expected.setEmail(email);
+        expected.setPassword(senha);
+
+        Mockito.when(userService.findUserByEmailAndPassword(email, senha)).thenReturn(expected);
 
         Gson gson = new Gson();
         String json = gson.toJson(user);
@@ -104,7 +109,7 @@ class RegisterLoginControllerTest {
 
         User userReturned = gson.fromJson(response, User.class);
 
-        assertEquals(user, userReturned);
+        assertEquals(expected, userReturned);
     }
 
     @Test
