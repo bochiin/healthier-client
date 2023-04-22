@@ -22,14 +22,4 @@ public class RegisterLoginController {
         return service.newUser(newUser);
     }
 
-    @PostMapping("/login")
-    User login(@RequestBody User user) {
-        User consultUser = service.findUserByEmailAndPassword(user.getEmail(), user.getPassword());
-
-        if(consultUser == null)
-            throw new UserNotFoundException();
-
-        return consultUser;
-    }
-
 }

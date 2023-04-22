@@ -2,9 +2,11 @@ package br.com.fatec.clienthealthier.config;
 
 import br.com.fatec.clienthealthier.model.CustomUserDetails;
 import br.com.fatec.clienthealthier.model.User;
+import br.com.fatec.clienthealthier.model.vo.UserJWTVO;
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.google.gson.Gson;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -50,7 +52,18 @@ public class JWTAutheticationFilter extends UsernamePasswordAuthenticationFilter
                 .withSubject(((CustomUserDetails) authResult.getPrincipal()).getUsername())
                 .sign(Algorithm.HMAC512(SECRET.getBytes()));
 
-        String body = ((CustomUserDetails) authResult.getPrincipal()).getUsername() + " " + token;
+        CustomUserDetails userDetails = (CustomUserDetails) authResult.getPrincipal();
+
+        UserJWTVO userJWTVO = new UserJWTVO(
+                userDetails.user().getName(),
+                userDetails.user().getSurname(),
+                userDetails.getUsername(),
+                token
+        );
+
+        String body = new Gson().toJson(userJWTVO);
+
+        response.addHeader("Content-Type", "application/json");
         response.getWriter().write(body);
         response.getWriter().flush();
     }
