@@ -26,11 +26,6 @@ public class UserService implements UserDetailsService {
         return userRepository.save(newUser);
     }
 
-
-    public User findUserByEmailAndPassword(String email, String password) {
-        return userRepository.findByEmailAndPassword(email, password);
-    }
-
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         User user = userRepository.findByEmail(username);
