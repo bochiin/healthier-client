@@ -2,10 +2,12 @@ package br.com.fatec.clienthealthier.model.health;
 
 import br.com.fatec.clienthealthier.model.User;
 import jakarta.persistence.*;
+import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import java.time.LocalDateTime;
 
+@Data
 @MappedSuperclass
 public abstract class DataHealth {
 

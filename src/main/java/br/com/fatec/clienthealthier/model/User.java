@@ -3,6 +3,7 @@ package br.com.fatec.clienthealthier.model;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.Transient;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
@@ -21,6 +22,9 @@ public class User {
     private String surname;
     private String email;
     private String password;
+
+    @Transient
+    private String confirmPassword;
 
     public User(String name, String surname, String email, String password) {
         this.name = name;
