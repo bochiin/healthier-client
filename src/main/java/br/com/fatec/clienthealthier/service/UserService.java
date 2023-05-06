@@ -1,5 +1,6 @@
 package br.com.fatec.clienthealthier.service;
 
+import br.com.fatec.clienthealthier.advices.exceptions.UserAlreadyExistsException;
 import br.com.fatec.clienthealthier.model.CustomUserDetails;
 import br.com.fatec.clienthealthier.model.User;
 import br.com.fatec.clienthealthier.repository.UserRepository;
@@ -22,6 +23,11 @@ public class UserService implements UserDetailsService {
     }
 
     public User newUser(User newUser) {
+        User user = userRepository.findByEmail(newUser.getEmail());
+
+        if(user != null)
+            throw new UserAlreadyExistsException();
+
         newUser.setPassword(passwordEncoder.encode(newUser.getPassword()));
         return userRepository.save(newUser);
     }
