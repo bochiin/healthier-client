@@ -3,6 +3,7 @@ package br.com.fatec.clienthealthier.service;
 import br.com.fatec.clienthealthier.model.CustomUserDetails;
 import br.com.fatec.clienthealthier.model.User;
 import br.com.fatec.clienthealthier.repository.UserRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -21,6 +22,7 @@ public class UserService implements UserDetailsService {
         this.passwordEncoder = passwordEncoder;
     }
 
+    @Transactional
     public User newUser(User newUser) {
         newUser.setPassword(passwordEncoder.encode(newUser.getPassword()));
         return userRepository.save(newUser);
@@ -29,6 +31,10 @@ public class UserService implements UserDetailsService {
 
     public User findUserByEmailAndPassword(String email, String password) {
         return userRepository.findByEmailAndPassword(email, passwordEncoder.encode(password));
+    }
+
+    public User findUserByEmail(String email) {
+        return userRepository.findByEmail(email);
     }
 
     @Override

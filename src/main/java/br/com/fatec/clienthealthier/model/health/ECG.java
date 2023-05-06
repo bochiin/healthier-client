@@ -2,9 +2,11 @@ package br.com.fatec.clienthealthier.model.health;
 
 import br.com.fatec.clienthealthier.model.User;
 import jakarta.persistence.Entity;
+import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 
+@Data
 @EqualsAndHashCode(callSuper = true)
 @Entity(name = "ecg")
 @NoArgsConstructor

@@ -6,6 +6,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.LocalDateTime;
+
 @RestController
 public class HealthDataController {
 
@@ -15,9 +17,8 @@ public class HealthDataController {
         this.service = service;
     }
 
-    @PostMapping("/saveECGRecord")
+    @PostMapping("/api/saveECGRecord")
     void saveECGRecord(@RequestBody ECG ecgData) {
-        // teste
         service.saveECG(ecgData);
     }
 

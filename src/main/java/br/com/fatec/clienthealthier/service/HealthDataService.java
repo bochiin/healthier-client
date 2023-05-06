@@ -7,6 +7,7 @@ import br.com.fatec.clienthealthier.repository.StepsRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -14,10 +15,12 @@ public class HealthDataService {
 
     private final ECGRepository ecgRepository;
     private final StepsRepository stepsRepository;
+    private final UserService userService;
 
-    public HealthDataService(ECGRepository ecgRepository, StepsRepository stepsRepository){
+    public HealthDataService(ECGRepository ecgRepository, StepsRepository stepsRepository, UserService userService){
         this.ecgRepository = ecgRepository;
         this.stepsRepository = stepsRepository;
+        this.userService = userService;
     }
 
     @Transactional
@@ -27,6 +30,9 @@ public class HealthDataService {
 
     @Transactional
     public void saveECG(ECG ecgData){
+        ecgData.setDate(LocalDateTime.now());
+        ecgData.setUser(userService.findUserByEmail(ecgData.getUser().getEmail()));
+
         ecgRepository.save(ecgData);
     }
 
