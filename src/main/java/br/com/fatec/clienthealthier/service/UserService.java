@@ -1,6 +1,7 @@
 package br.com.fatec.clienthealthier.service;
 
 import br.com.fatec.clienthealthier.advices.exceptions.UserAlreadyExistsException;
+import br.com.fatec.clienthealthier.advices.exceptions.UserValidationException;
 import br.com.fatec.clienthealthier.model.CustomUserDetails;
 import br.com.fatec.clienthealthier.model.User;
 import br.com.fatec.clienthealthier.repository.UserRepository;
@@ -28,6 +29,9 @@ public class UserService implements UserDetailsService {
         if(user != null)
             throw new UserAlreadyExistsException();
 
+        if(validatePassword(newUser.getPassword()))
+            throw new UserValidationException("Senha incorreta.");
+
         newUser.setPassword(passwordEncoder.encode(newUser.getPassword()));
         return userRepository.save(newUser);
     }
@@ -45,5 +49,32 @@ public class UserService implements UserDetailsService {
             throw new UsernameNotFoundException("User not found.");
 
         return new CustomUserDetails(user);
+    }
+
+    public boolean validatePassword(String password) {
+        String specialCharacteres = "!@#$%&*()'+,-./:;<=>?[]^_`{|}";
+
+        boolean lenght = false;
+        boolean upperCase = false;
+        boolean lowerCase = false;
+        boolean specialCharactere = false;
+
+        char[] letters = password.toCharArray();
+
+        if(password.trim().length() > 7)
+            lenght = true;
+
+        for (char c : letters) {
+            if (Character.isUpperCase(c))
+                upperCase = true;
+
+            if (Character.isLowerCase(c))
+                lowerCase = true;
+
+            if (specialCharacteres.contains(Character.toString(c)))
+                specialCharactere = true;
+        }
+
+        return upperCase && lowerCase && specialCharactere && lenght;
     }
 }
