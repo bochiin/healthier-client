@@ -1,19 +1,30 @@
 package br.com.fatec.clienthealthier.advices;
 
+import br.com.fatec.clienthealthier.advices.exceptions.UserAlreadyExistsException;
+import br.com.fatec.clienthealthier.advices.exceptions.UserNotFoundException;
+import br.com.fatec.clienthealthier.advices.exceptions.UserValidationException;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.ControllerAdvice;
-import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.*;
 
-@ControllerAdvice
+@RestControllerAdvice
 public class UserAdvice {
 
-    @ResponseBody
     @ExceptionHandler(UserNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
-    String userNotFoundHandler(UserNotFoundException ex) {
-        return ex.getMessage();
+    UserNotFoundException userNotFoundHandler(UserNotFoundException ex) {
+        return ex;
+    }
+
+    @ExceptionHandler(UserAlreadyExistsException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    UserAlreadyExistsException userAlreadyExistsException(UserAlreadyExistsException ex) {
+        return ex;
+    }
+
+    @ExceptionHandler(UserAlreadyExistsException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    UserValidationException userAlreadyExistsException(UserValidationException ex) {
+        return ex;
     }
 
 }

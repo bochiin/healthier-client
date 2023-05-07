@@ -1,7 +1,7 @@
 package br.com.fatec.clienthealthier.rest;
 
 import br.com.fatec.clienthealthier.advices.UserAdvice;
-import br.com.fatec.clienthealthier.advices.UserNotFoundException;
+import br.com.fatec.clienthealthier.advices.exceptions.UserNotFoundException;
 import br.com.fatec.clienthealthier.model.User;
 import br.com.fatec.clienthealthier.service.UserService;
 import com.google.gson.Gson;

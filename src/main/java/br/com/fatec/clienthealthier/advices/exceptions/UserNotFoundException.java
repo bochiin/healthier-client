@@ -1,4 +1,4 @@
-package br.com.fatec.clienthealthier.advices;
+package br.com.fatec.clienthealthier.advices.exceptions;
 
 
 public class UserNotFoundException extends RuntimeException{
