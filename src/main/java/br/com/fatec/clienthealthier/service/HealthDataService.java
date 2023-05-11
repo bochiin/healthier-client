@@ -1,5 +1,6 @@
 package br.com.fatec.clienthealthier.service;
 
+import br.com.fatec.clienthealthier.model.User;
 import br.com.fatec.clienthealthier.model.health.ECG;
 import br.com.fatec.clienthealthier.model.health.Steps;
 import br.com.fatec.clienthealthier.repository.ECGRepository;
@@ -34,6 +35,18 @@ public class HealthDataService {
         ecgData.setUser(userService.findUserByEmail(ecgData.getUser().getEmail()));
 
         ecgRepository.save(ecgData);
+    }
+
+    public List<ECG> getLastMinutesECGRecord(User user, int minutes){
+        user = userService.findUserByEmail(user.getEmail());
+
+        return ecgRepository.findAllByUserAndDateAfter(user, LocalDateTime.now().minusMinutes(minutes));
+    }
+
+    public List<ECG> getLastMinutesECGRecord(String email, int minutes){
+        User user = userService.findUserByEmail(email);
+
+        return ecgRepository.findAllByUserAndDateAfter(user, LocalDateTime.now().minusMinutes(minutes));
     }
 
     @Transactional

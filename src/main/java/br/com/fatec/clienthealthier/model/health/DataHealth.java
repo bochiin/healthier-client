@@ -16,7 +16,7 @@ public abstract class DataHealth {
     @EqualsAndHashCode.Exclude
     private Long id;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name="user_id", referencedColumnName= "id", nullable = false)
     private User user;
 
