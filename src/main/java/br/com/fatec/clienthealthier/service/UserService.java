@@ -5,11 +5,14 @@ import br.com.fatec.clienthealthier.advices.exceptions.UserValidationException;
 import br.com.fatec.clienthealthier.model.CustomUserDetails;
 import br.com.fatec.clienthealthier.model.User;
 import br.com.fatec.clienthealthier.repository.UserRepository;
+import org.springframework.data.util.Streamable;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.util.Set;
 
 @Service
 public class UserService implements UserDetailsService {
@@ -76,5 +79,9 @@ public class UserService implements UserDetailsService {
         }
 
         return upperCase && lowerCase && specialCharactere && lenght;
+    }
+
+    public Set<User> findAllUsers() {
+        return Streamable.of(userRepository.findAll()).toSet();
     }
 }

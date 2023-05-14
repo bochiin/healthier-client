@@ -17,13 +17,13 @@ public class UserAdvice {
 
     @ExceptionHandler(UserAlreadyExistsException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
-    UserAlreadyExistsException userAlreadyExistsException(UserAlreadyExistsException ex) {
+    UserAlreadyExistsException userAlreadyExistsHandler(UserAlreadyExistsException ex) {
         return ex;
     }
 
-    @ExceptionHandler(UserAlreadyExistsException.class)
+    @ExceptionHandler(UserValidationException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
-    UserValidationException userAlreadyExistsException(UserValidationException ex) {
+    UserValidationException userValidationHandler(UserValidationException ex) {
         return ex;
     }
 
