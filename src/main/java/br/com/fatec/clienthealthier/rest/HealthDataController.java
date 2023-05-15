@@ -1,14 +1,14 @@
 package br.com.fatec.clienthealthier.rest;
 
-import br.com.fatec.clienthealthier.model.health.DataHealth;
 import br.com.fatec.clienthealthier.model.User;
+import br.com.fatec.clienthealthier.model.health.ECG;
 import br.com.fatec.clienthealthier.service.HealthDataService;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
+@RestController
 public class HealthDataController {
 
     private HealthDataService service;
@@ -17,10 +17,14 @@ public class HealthDataController {
         this.service = service;
     }
 
-    @PostMapping("/saveHeartRateData")
-    void saveHeartRateData(@RequestBody LocalDateTime initialDate, @RequestBody LocalDateTime endDate,
-                           @RequestBody User user, @RequestBody List<DataHealth> data) {
+    @PostMapping("/api/saveECGRecord")
+    void saveECGRecord(@RequestBody ECG ecgData) {
+        service.saveECG(ecgData);
+    }
 
+    @GetMapping("/api/getLast5MinutesECGRecord")
+    List<ECG> getLast5MinutesECGRecord(@RequestParam String email) {
+        return service.getLastMinutesECGRecord(email, 5);
     }
 
 

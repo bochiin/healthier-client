@@ -5,6 +5,7 @@ import br.com.fatec.clienthealthier.advices.exceptions.UserValidationException;
 import br.com.fatec.clienthealthier.model.CustomUserDetails;
 import br.com.fatec.clienthealthier.model.User;
 import br.com.fatec.clienthealthier.repository.UserRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.data.util.Streamable;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -26,6 +27,7 @@ public class UserService implements UserDetailsService {
         this.passwordEncoder = passwordEncoder;
     }
 
+    @Transactional
     public User newUser(User newUser) {
         User user = userRepository.findByEmail(newUser.getEmail());
 
@@ -42,6 +44,10 @@ public class UserService implements UserDetailsService {
 
     public User findUserByEmailAndPassword(String email, String password) {
         return userRepository.findByEmailAndPassword(email, passwordEncoder.encode(password));
+    }
+
+    public User findUserByEmail(String email) {
+        return userRepository.findByEmail(email);
     }
 
     @Override
