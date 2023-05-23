@@ -1,6 +1,7 @@
 package br.com.fatec.clienthealthier.service;
 
 import br.com.fatec.clienthealthier.advices.exceptions.UserAlreadyExistsException;
+import br.com.fatec.clienthealthier.advices.exceptions.UserNotFoundException;
 import br.com.fatec.clienthealthier.advices.exceptions.UserValidationException;
 import br.com.fatec.clienthealthier.model.CustomUserDetails;
 import br.com.fatec.clienthealthier.model.User;
@@ -12,6 +13,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
 import java.util.Set;
 
 @Service
@@ -32,7 +34,7 @@ public class UserService implements UserDetailsService {
         if(user != null)
             throw new UserAlreadyExistsException();
 
-        if(validatePassword(newUser.getPassword()))
+            if(validatePassword(newUser.getPassword()))
             throw new UserValidationException("Senha incorreta.");
 
         newUser.setPassword(passwordEncoder.encode(newUser.getPassword()));
@@ -83,5 +85,14 @@ public class UserService implements UserDetailsService {
 
     public Set<User> findAllUsers() {
         return Streamable.of(userRepository.findAll()).toSet();
+    }
+
+    public User findUserById(Long id) {
+        Optional<User> optional = userRepository.findById(id);
+
+        if(optional.isEmpty())
+            throw new UserNotFoundException();
+
+        return optional.get();
     }
 }

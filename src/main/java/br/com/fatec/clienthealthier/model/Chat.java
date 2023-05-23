@@ -1,9 +1,12 @@
 package br.com.fatec.clienthealthier.model;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
+import java.util.List;
 
 @Entity
 @Data
@@ -19,12 +22,16 @@ public class Chat {
     @SequenceGenerator(name = "chat_generator", sequenceName = "chat_seq", allocationSize = 1)
     private Integer id;
 
-    @OneToOne(fetch = FetchType.LAZY)
+    @OneToOne
     @JoinColumn(name = "doctor_id")
-    private User doctor_id;
+    private User doctor;
 
-    @OneToOne(fetch = FetchType.LAZY)
+    @OneToOne
     @JoinColumn(name = "pacient_id")
-    private User pacient_id;
+    private User pacient;
+
+    @OneToMany(mappedBy = "chat", orphanRemoval = true)
+    @JsonManagedReference
+    private List<Message> messages;
 
 }

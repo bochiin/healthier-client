@@ -1,5 +1,7 @@
 package br.com.fatec.clienthealthier.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -21,7 +23,11 @@ public class Message {
 
     private String message;
 
-    @OneToOne(fetch = FetchType.LAZY)
+    @OneToOne
     @JoinColumn(name = "user_sent_id")
-    private User user_sent;
+    private User userSent;
+
+    @ManyToOne
+    @JsonBackReference
+    private Chat chat;
 }

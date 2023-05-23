@@ -55,6 +55,7 @@ public class JWTAutheticationFilter extends UsernamePasswordAuthenticationFilter
         CustomUserDetails userDetails = (CustomUserDetails) authResult.getPrincipal();
 
         UserJWTVO userJWTVO = new UserJWTVO(
+                userDetails.user().getId(),
                 userDetails.user().getName(),
                 userDetails.user().getSurname(),
                 userDetails.getUsername(),
@@ -63,7 +64,7 @@ public class JWTAutheticationFilter extends UsernamePasswordAuthenticationFilter
 
         String body = new Gson().toJson(userJWTVO);
 
-        response.addHeader("Content-Type", "application/json");
+        response.addHeader("Content-Type", "application/json;charset=UTF-8");
         response.getWriter().write(body);
         response.getWriter().flush();
     }

@@ -40,7 +40,7 @@ public class WebSecurityConfig {
                 .authorizeHttpRequests((requests) -> requests.requestMatchers("/register", "/login").permitAll())
                 .authorizeHttpRequests((requests) -> {
                     try {
-                        requests.requestMatchers("/api/*")
+                        requests.requestMatchers("/api/**")
                                 .authenticated()
                                 .and()
                                 .addFilter(new JWTAuthorizationFilter(authenticationManager()))
