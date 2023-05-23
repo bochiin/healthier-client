@@ -2,10 +2,12 @@ package br.com.fatec.clienthealthier.model.health;
 
 import br.com.fatec.clienthealthier.model.User;
 import jakarta.persistence.*;
+import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import java.time.LocalDateTime;
 
+@Data
 @MappedSuperclass
 public abstract class DataHealth {
 
@@ -14,8 +16,8 @@ public abstract class DataHealth {
     @EqualsAndHashCode.Exclude
     private Long id;
 
-    @ManyToOne
-    @JoinColumn(name="user_id", referencedColumnName= "id")
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name="user_id", referencedColumnName= "id", nullable = false)
     private User user;
 
     @Column(name = "date", nullable = false)

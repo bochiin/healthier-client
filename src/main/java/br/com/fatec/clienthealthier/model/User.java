@@ -1,10 +1,14 @@
 package br.com.fatec.clienthealthier.model;
 
+import br.com.fatec.clienthealthier.model.health.ECG;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
+
+import java.util.List;
 
 @Data
 @Entity(name = "users")
@@ -24,6 +28,14 @@ public class User {
     private String surname;
     private String email;
     private String password;
+
+    @Transient
+    @EqualsAndHashCode.Exclude
+    private String confirmPassword;
+
+    @OneToMany(mappedBy = "user")
+    @JsonIgnore
+    private List<ECG> ecgData;
 
     public User(String name, String surname, String email, String password) {
         this.name = name;
