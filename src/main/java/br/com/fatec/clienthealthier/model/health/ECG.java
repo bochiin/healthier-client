@@ -1,10 +1,12 @@
 package br.com.fatec.clienthealthier.model.health;
 
-import br.com.fatec.clienthealthier.model.User;
+import br.com.fatec.clienthealthier.model.Patient;
 import jakarta.persistence.Entity;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
+
+import java.time.LocalTime;
 
 @Data
 @EqualsAndHashCode(callSuper = true)
@@ -13,12 +15,12 @@ import lombok.NoArgsConstructor;
 public class ECG extends DataHealth {
 
     private double rate;
-    private long time;
+    private LocalTime time;
 
-    public ECG(double rate, long time, User user) {
+    public ECG(double rate, LocalTime time, Patient patient) {
         this.rate = rate;
         this.time = time;
 
-        setUser(user);
+        setPatient(patient);
     }
 }
