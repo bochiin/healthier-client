@@ -31,6 +31,9 @@ public abstract class User {
     @Column(name = "usr_email", nullable = false)
     private String email;
 
+    @Column(name = "usr_ativo", nullable = false)
+    private boolean isAtivo= true;
+
     @Column(name = "usr_password", nullable = false)
     private String password;
 

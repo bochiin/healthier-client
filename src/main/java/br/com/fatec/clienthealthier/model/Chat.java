@@ -10,6 +10,7 @@ import java.util.List;
 
 @Entity
 @Data
+@Table(name = "chats")
 @AllArgsConstructor
 @NoArgsConstructor
 public class Chat {
@@ -23,11 +24,11 @@ public class Chat {
     private Integer id;
 
     @OneToOne
-    @JoinColumn(name = "doctor_id")
+    @JoinColumn(name = "cht_doctor_id")
     private User doctor;
 
     @OneToOne
-    @JoinColumn(name = "pacient_id")
+    @JoinColumn(name = "cht_patient_id")
     private User pacient;
 
     @OneToMany(mappedBy = "chat", orphanRemoval = true)

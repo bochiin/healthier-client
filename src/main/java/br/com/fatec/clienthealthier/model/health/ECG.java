@@ -3,6 +3,8 @@ package br.com.fatec.clienthealthier.model.health;
 import br.com.fatec.clienthealthier.model.Patient;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.PrimaryKeyJoinColumn;
+import jakarta.persistence.SequenceGenerator;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
@@ -14,6 +16,7 @@ import java.time.LocalTime;
 @EqualsAndHashCode(callSuper = true)
 @Entity(name = "ecg")
 @NoArgsConstructor
+@PrimaryKeyJoinColumn(name = "ecg_dth_id")
 public class ECG extends DataHealth {
 
     @Column(name="ecg_rate", precision=2, scale=8)
