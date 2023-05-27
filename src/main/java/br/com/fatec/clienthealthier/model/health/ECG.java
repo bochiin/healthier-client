@@ -1,11 +1,13 @@
 package br.com.fatec.clienthealthier.model.health;
 
 import br.com.fatec.clienthealthier.model.Patient;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
 import java.time.LocalTime;
 
 @Data
@@ -14,10 +16,13 @@ import java.time.LocalTime;
 @NoArgsConstructor
 public class ECG extends DataHealth {
 
-    private double rate;
+    @Column(name="ecg_rate", precision=2, scale=8)
+    private BigDecimal rate;
+
+    @Column(name="ecg_time")
     private LocalTime time;
 
-    public ECG(double rate, LocalTime time, Patient patient) {
+    public ECG(BigDecimal rate, LocalTime time, Patient patient) {
         this.rate = rate;
         this.time = time;
 

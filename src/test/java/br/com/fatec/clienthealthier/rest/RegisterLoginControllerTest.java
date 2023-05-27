@@ -2,6 +2,7 @@ package br.com.fatec.clienthealthier.rest;
 
 import br.com.fatec.clienthealthier.advices.UserAdvice;
 import br.com.fatec.clienthealthier.advices.exceptions.UserNotFoundException;
+import br.com.fatec.clienthealthier.model.Administrator;
 import br.com.fatec.clienthealthier.model.User;
 import br.com.fatec.clienthealthier.service.UserService;
 import com.google.gson.Gson;
@@ -43,13 +44,13 @@ class RegisterLoginControllerTest {
 
     @Test
     public void testSaveNewUser() throws Exception {
-        User user = new User();
+        User user = new Administrator();
         user.setName("André");
         user.setSurname("Daniel");
         user.setEmail("andre.teste@gmail.com");
         user.setPassword("andre123");
 
-        User persitedUser = new User();
+        User persitedUser = new Administrator();
         persitedUser.setId(1L);
         persitedUser.setName("André");
         persitedUser.setSurname("Daniel");
@@ -81,11 +82,11 @@ class RegisterLoginControllerTest {
         String email = "andre.teste@gmail.com";
         String senha = "andre123";
 
-        User user = new User();
+        User user = new Administrator();
         user.setEmail(email);
         user.setPassword(senha);
 
-        User expected = new User();
+        User expected = new Administrator();
         expected.setId(1L);
         expected.setName("André");
         expected.setSurname("Daniel");
@@ -117,7 +118,7 @@ class RegisterLoginControllerTest {
         String email = "andre.teste@gmail.com";
         String senha = "andre123";
 
-        User user = new User();
+        User user = new Administrator();
         user.setEmail(email);
         user.setPassword(senha);
 
