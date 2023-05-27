@@ -15,9 +15,9 @@ public abstract class User {
     @Id
     @GeneratedValue(
             strategy = GenerationType.SEQUENCE,
-            generator = "user_generator"
+            generator = "users_generator"
     )
-    @SequenceGenerator(name = "user_generator", sequenceName = "user_seq", allocationSize = 1)
+    @SequenceGenerator(name = "users_generator", sequenceName = "users_seq", allocationSize = 1)
     @EqualsAndHashCode.Exclude
     @Column(name = "usr_id")
     private Long id;

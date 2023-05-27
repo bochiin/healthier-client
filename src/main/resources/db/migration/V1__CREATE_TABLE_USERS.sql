@@ -1,4 +1,4 @@
-create sequence user_seq start with 1 increment by 1;
+create sequence users_seq start with 1 increment by 1;
 create table users (usr_id bigint not null, usr_email varchar(255) not null, usr_name varchar(15) not null, usr_password varchar(255) not null, usr_surname varchar(50) not null, primary key (usr_id));
 
 create table doctors (dtr_crm varchar(15) not null, dtr_usr_id bigint not null, primary key (dtr_usr_id));
