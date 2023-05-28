@@ -23,7 +23,7 @@ public class Patient extends User {
     @Column(name = "ptn_dt_birth", nullable = false)
     private LocalDate dateOfBirth;
 
-    @Column(name = "ptn_height", columnDefinition="Decimal(1,2)")
+    @Column(name = "ptn_height", columnDefinition="numeric(3,2)")
     private double height;
 
     @Column(name = "ptn_gender", nullable = false, length = 4)

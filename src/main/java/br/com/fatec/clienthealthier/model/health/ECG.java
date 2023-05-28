@@ -19,7 +19,7 @@ import java.time.LocalTime;
 @PrimaryKeyJoinColumn(name = "ecg_dth_id")
 public class ECG extends DataHealth {
 
-    @Column(name="ecg_rate", precision=2, scale=8, nullable = false)
+    @Column(name="ecg_rate", precision=10, scale=8, nullable = false)
     private BigDecimal rate;
 
     @Column(name="ecg_time", nullable = false)
