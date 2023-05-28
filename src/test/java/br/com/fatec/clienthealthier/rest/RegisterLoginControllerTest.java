@@ -44,13 +44,13 @@ class RegisterLoginControllerTest {
 
     @Test
     public void testSaveNewUser() throws Exception {
-        User user = new Administrator();
-        user.setName("André");
-        user.setSurname("Daniel");
-        user.setEmail("andre.teste@gmail.com");
-        user.setPassword("andre123");
+        Administrator userAdm = new Administrator();
+        userAdm.setName("André");
+        userAdm.setSurname("Daniel");
+        userAdm.setEmail("andre.teste@gmail.com");
+        userAdm.setPassword("andre123");
 
-        User persitedUser = new Administrator();
+        Administrator persitedUser = new Administrator();
         persitedUser.setId(1L);
         persitedUser.setName("André");
         persitedUser.setSurname("Daniel");
@@ -58,9 +58,9 @@ class RegisterLoginControllerTest {
         persitedUser.setPassword("andre123");
 
         Gson gson = new Gson();
-        String json = gson.toJson(user);
+        String json = gson.toJson(userAdm);
 
-        Mockito.when(userService.newUser(user)).thenReturn(persitedUser);
+        Mockito.when(userService.newUserAdministrator(userAdm)).thenReturn(persitedUser);
 
         String string = mockMvc.perform(MockMvcRequestBuilders.post("/register")
                         .contentType(MediaType.APPLICATION_JSON)

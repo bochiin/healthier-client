@@ -1,5 +1,7 @@
 package br.com.fatec.clienthealthier.model;
 
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -10,6 +12,10 @@ import lombok.NoArgsConstructor;
 @Entity(name = "users")
 @Inheritance(strategy = InheritanceType.JOINED)
 @NoArgsConstructor
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "type")
+@JsonSubTypes({
+    @JsonSubTypes.Type(value = Patient.class, name = "patient"),
+})
 public abstract class User {
 
     @Id
