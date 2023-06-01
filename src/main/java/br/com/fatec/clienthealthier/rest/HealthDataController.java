@@ -18,7 +18,7 @@ public class HealthDataController {
     }
 
     @PostMapping("/api/saveECGRecord")
-    void saveECGRecord(@RequestBody ECG ecgData) {
+    void saveECGRecord(@RequestBody List<ECG> ecgData) {
         service.saveECG(ecgData);
     }
 

@@ -116,6 +116,10 @@ public class UserService implements UserDetailsService {
         return upperCase && lowerCase && specialCharactere && lenght;
     }
 
+    public Patient findPatientByEmail(String email){
+        return patientRepository.findByEmail(email);
+    }
+
     public Set<User> findAllUsers() {
         return Streamable.of(userRepository.findAll()).toSet();
     }
