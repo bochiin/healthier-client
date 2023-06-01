@@ -12,9 +12,10 @@ import lombok.NoArgsConstructor;
 @Entity(name = "users")
 @Inheritance(strategy = InheritanceType.JOINED)
 @NoArgsConstructor
-@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "type")
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type")
 @JsonSubTypes({
-    @JsonSubTypes.Type(value = Patient.class, name = "patient"),
+        @JsonSubTypes.Type(value = Patient.class, name = "patient"),
+        @JsonSubTypes.Type(value = Doctor.class, name = "doctor")
 })
 public abstract class User {
 
