@@ -1,6 +1,7 @@
 package br.com.fatec.clienthealthier.rest;
 
-import br.com.fatec.clienthealthier.model.User;
+import br.com.fatec.clienthealthier.model.Doctor;
+import br.com.fatec.clienthealthier.model.Patient;
 import br.com.fatec.clienthealthier.service.UserService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -15,9 +16,14 @@ public class RegisterLoginController {
         this.service = service;
     }
 
-    @PostMapping("/register")
-    User newUser(@RequestBody User newUser) {
-        return service.newUser(newUser);
+    @PostMapping("/registerPatient")
+    Patient newPatient(@RequestBody Patient newPatient) {
+        return service.newUserPatient(newPatient);
+    }
+
+    @PostMapping("/registerDoctor")
+    Doctor newDoctor(@RequestBody Doctor newDoctor) {
+        return service.newUserDoctor(newDoctor);
     }
 
 }

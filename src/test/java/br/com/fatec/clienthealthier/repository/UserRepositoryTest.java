@@ -1,5 +1,6 @@
 package br.com.fatec.clienthealthier.repository;
 
+import br.com.fatec.clienthealthier.model.Administrator;
 import br.com.fatec.clienthealthier.model.User;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -25,7 +26,7 @@ class UserRepositoryTest {
 
     @Test
     public void testSaveUser() {
-        User user = new User();
+        User user = new Administrator();
         user.setName("teste");
         user.setSurname("teste");
 

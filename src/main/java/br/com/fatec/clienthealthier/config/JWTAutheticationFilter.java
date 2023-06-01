@@ -1,6 +1,7 @@
 package br.com.fatec.clienthealthier.config;
 
 import br.com.fatec.clienthealthier.model.CustomUserDetails;
+import br.com.fatec.clienthealthier.model.Patient;
 import br.com.fatec.clienthealthier.model.User;
 import br.com.fatec.clienthealthier.model.vo.UserJWTVO;
 import com.auth0.jwt.JWT;

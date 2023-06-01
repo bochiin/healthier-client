@@ -1,10 +1,9 @@
 package br.com.fatec.clienthealthier.service;
 
+import br.com.fatec.clienthealthier.model.Patient;
 import br.com.fatec.clienthealthier.model.User;
 import br.com.fatec.clienthealthier.model.health.ECG;
-import br.com.fatec.clienthealthier.model.health.Steps;
 import br.com.fatec.clienthealthier.repository.ECGRepository;
-import br.com.fatec.clienthealthier.repository.StepsRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
@@ -15,12 +14,10 @@ import java.util.List;
 public class HealthDataService {
 
     private final ECGRepository ecgRepository;
-    private final StepsRepository stepsRepository;
     private final UserService userService;
 
-    public HealthDataService(ECGRepository ecgRepository, StepsRepository stepsRepository, UserService userService){
+    public HealthDataService(ECGRepository ecgRepository, UserService userService){
         this.ecgRepository = ecgRepository;
-        this.stepsRepository = stepsRepository;
         this.userService = userService;
     }
 
@@ -32,26 +29,21 @@ public class HealthDataService {
     @Transactional
     public void saveECG(ECG ecgData){
         ecgData.setDate(LocalDateTime.now());
-        ecgData.setUser(userService.findUserByEmail(ecgData.getUser().getEmail()));
+        ecgData.setPatient((Patient) userService.findUserByEmail(ecgData.getPatient().getEmail()));
 
         ecgRepository.save(ecgData);
     }
 
     public List<ECG> getLastMinutesECGRecord(User user, int minutes){
-        user = userService.findUserByEmail(user.getEmail());
+        Patient patient = (Patient) userService.findUserByEmail(user.getEmail());
 
-        return ecgRepository.findAllByUserAndDateAfter(user, LocalDateTime.now().minusMinutes(minutes));
+        return ecgRepository.findAllByPatientAndDateAfter(patient, LocalDateTime.now().minusMinutes(minutes));
     }
 
     public List<ECG> getLastMinutesECGRecord(String email, int minutes){
-        User user = userService.findUserByEmail(email);
+        Patient patient = (Patient) userService.findUserByEmail(email);
 
-        return ecgRepository.findAllByUserAndDateAfter(user, LocalDateTime.now().minusMinutes(minutes));
-    }
-
-    @Transactional
-    public void saveSteps(List<Steps> ecgData){
-        stepsRepository.saveAll(ecgData);
+        return ecgRepository.findAllByPatientAndDateAfter(patient, LocalDateTime.now().minusMinutes(minutes));
     }
 
 }
