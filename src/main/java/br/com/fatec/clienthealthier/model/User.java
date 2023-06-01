@@ -12,10 +12,6 @@ import lombok.NoArgsConstructor;
 @Entity(name = "users")
 @Inheritance(strategy = InheritanceType.JOINED)
 @NoArgsConstructor
-@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "type")
-@JsonSubTypes({
-    @JsonSubTypes.Type(value = Patient.class, name = "patient"),
-})
 public abstract class User {
 
     @Id

@@ -20,6 +20,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import static br.com.fatec.clienthealthier.config.SecurityConstants.SECRET;
 
@@ -35,11 +36,11 @@ public class JWTAutheticationFilter extends UsernamePasswordAuthenticationFilter
     public Authentication attemptAuthentication(HttpServletRequest request, HttpServletResponse response) throws AuthenticationException {
 
         try {
-            User creds = new ObjectMapper().readValue(request.getInputStream(), User.class);
+            HashMap creds = new ObjectMapper().readValue(request.getInputStream(), HashMap.class);
 
             return authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(
-                    creds.getEmail(),
-                    creds.getPassword(),
+                    creds.get("email"),
+                    creds.get("password"),
                     new ArrayList<>()
             ));
         } catch (IOException e) {
