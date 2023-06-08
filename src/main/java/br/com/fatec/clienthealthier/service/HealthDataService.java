@@ -22,8 +22,11 @@ public class HealthDataService {
     }
 
     @Transactional
-    public void saveECG(List<ECG> ecgData){
-        ecgRepository.saveAll(ecgData);
+    public void saveECG(List<ECG> ecgRecords){
+        Patient patient = userService.findPatientByEmail(ecgRecords.get(0).getPatient().getEmail());
+        ecgRecords.forEach(ecgRecord -> ecgRecord.setPatient(patient));
+
+        ecgRepository.saveAll(ecgRecords);
     }
 
     @Transactional
