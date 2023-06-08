@@ -44,7 +44,7 @@ public class UserService implements UserDetailsService {
         if(user != null)
             throw new UserAlreadyExistsException();
 
-        if(validatePassword(newUser.getPassword()))
+        if(!validatePassword(newUser.getPassword()))
             throw new UserValidationException("Senha incorreta.");
 
         newUser.setPassword(passwordEncoder.encode(newUser.getPassword()));
