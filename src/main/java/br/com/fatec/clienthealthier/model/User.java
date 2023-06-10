@@ -1,5 +1,6 @@
 package br.com.fatec.clienthealthier.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -39,7 +40,7 @@ public abstract class User {
 
     @Column(name = "usr_type", nullable = false)
     @Enumerated(EnumType.STRING)
-    private UserType userType;
+    private UserType userType = getUserType();
 
     @Transient
     @EqualsAndHashCode.Exclude

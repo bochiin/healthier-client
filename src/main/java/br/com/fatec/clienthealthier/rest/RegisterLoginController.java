@@ -21,10 +21,7 @@ public class RegisterLoginController {
         return service.newUserPatient(newPatient);
     }
 
-    @PostMapping("/registerDoctor")
-    Doctor newDoctor(@RequestBody Doctor newDoctor) {
-        return service.newUserDoctor(newDoctor);
-    }
+
 
 
 }
