@@ -26,4 +26,5 @@ public class RegisterLoginController {
         return service.newUserDoctor(newDoctor);
     }
 
+
 }

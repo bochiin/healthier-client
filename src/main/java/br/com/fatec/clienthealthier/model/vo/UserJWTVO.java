@@ -13,5 +13,6 @@ public class UserJWTVO {
     private String name;
     private String surname;
     private String email;
+    private String type;
     private String token;
 }

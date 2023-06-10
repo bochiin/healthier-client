@@ -1,7 +1,5 @@
 package br.com.fatec.clienthealthier.model;
 
-import com.fasterxml.jackson.annotation.JsonSubTypes;
-import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -39,6 +37,10 @@ public abstract class User {
     @Column(name = "usr_password", nullable = false)
     private String password;
 
+    @Column(name = "usr_type", nullable = false)
+    @Enumerated(EnumType.STRING)
+    private UserType userType;
+
     @Transient
     @EqualsAndHashCode.Exclude
     private String confirmPassword;
@@ -50,4 +52,5 @@ public abstract class User {
         this.password = password;
     }
 
+    public abstract UserType getUserType();
 }

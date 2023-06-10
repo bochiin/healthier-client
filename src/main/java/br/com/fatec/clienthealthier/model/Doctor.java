@@ -13,4 +13,8 @@ public class Doctor extends User {
     @Column(name = "dtr_crm", length = 15, nullable = false)
     private String crm;
 
+    @Override
+    public UserType getUserType() {
+        return UserType.DOCTOR;
+    }
 }

@@ -42,4 +42,8 @@ public class Patient extends User {
     @JsonIgnore
     private List<Weight> weights;
 
+    @Override
+    public UserType getUserType() {
+        return UserType.PACIENT;
+    }
 }

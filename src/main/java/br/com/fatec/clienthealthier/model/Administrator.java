@@ -7,4 +7,8 @@ import jakarta.persistence.PrimaryKeyJoinColumn;
 @PrimaryKeyJoinColumn(name = "adm_usr_id")
 public class Administrator extends User {
 
+    @Override
+    public UserType getUserType() {
+        return UserType.ADMINISTRATOR;
+    }
 }

@@ -1,15 +1,12 @@
 package br.com.fatec.clienthealthier.config;
 
 import br.com.fatec.clienthealthier.model.CustomUserDetails;
-import br.com.fatec.clienthealthier.model.Patient;
-import br.com.fatec.clienthealthier.model.User;
 import br.com.fatec.clienthealthier.model.vo.UserJWTVO;
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.Gson;
 import jakarta.servlet.FilterChain;
-import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -49,7 +46,7 @@ public class JWTAutheticationFilter extends UsernamePasswordAuthenticationFilter
     }
 
     @Override
-    protected void successfulAuthentication(HttpServletRequest request, HttpServletResponse response, FilterChain chain, Authentication authResult) throws IOException, ServletException {
+    protected void successfulAuthentication(HttpServletRequest request, HttpServletResponse response, FilterChain chain, Authentication authResult) throws IOException {
         String token = JWT.create()
                 .withSubject(((CustomUserDetails) authResult.getPrincipal()).getUsername())
                 .sign(Algorithm.HMAC512(SECRET.getBytes()));
@@ -61,6 +58,7 @@ public class JWTAutheticationFilter extends UsernamePasswordAuthenticationFilter
                 userDetails.user().getName(),
                 userDetails.user().getSurname(),
                 userDetails.getUsername(),
+                userDetails.user().getUserType().name(),
                 token
         );
 
