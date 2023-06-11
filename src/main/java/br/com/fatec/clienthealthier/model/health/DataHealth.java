@@ -1,6 +1,7 @@
 package br.com.fatec.clienthealthier.model.health;
 
 import br.com.fatec.clienthealthier.model.Patient;
+import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer;
 import jakarta.persistence.*;
@@ -29,6 +30,7 @@ public abstract class DataHealth {
 
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name="dth_ptn_usr_id", referencedColumnName= "ptn_usr_id", nullable = false)
+    @JsonAlias({"patientVO", "patient"})
     private Patient patient;
 
     @JsonDeserialize(using = LocalDateTimeDeserializer.class)
