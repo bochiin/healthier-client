@@ -44,8 +44,7 @@ public class UserService implements UserDetailsService {
         if(user != null)
             throw new UserAlreadyExistsException();
 
-        if(!validatePassword(newUser.getPassword()))
-            throw new UserValidationException("Senha incorreta.");
+        validatePassword(newUser.getPassword());
 
         newUser.setPassword(passwordEncoder.encode(newUser.getPassword()));
     }
@@ -89,7 +88,7 @@ public class UserService implements UserDetailsService {
         return new CustomUserDetails(user);
     }
 
-    public boolean validatePassword(String password) {
+    public void validatePassword(String password) {
         String specialCharacteres = "!@#$%&*()'+,-./:;<=>?[]^_`{|}";
 
         boolean lenght = false;
@@ -113,7 +112,17 @@ public class UserService implements UserDetailsService {
                 specialCharactere = true;
         }
 
-        return upperCase && lowerCase && specialCharactere && lenght;
+        if (!upperCase)
+            throw new UserValidationException("Senha não possui caracter maiúsculo");
+
+        if (!lowerCase)
+            throw new UserValidationException("Senha não possui caracter minúsculo");
+
+        if (!specialCharactere)
+            throw new UserValidationException("Senha não possui caracter especial");
+
+        if (!lenght)
+            throw new UserValidationException("Senha possui menos de 8 caracteres");
     }
 
     public Patient findPatientByEmail(String email){
