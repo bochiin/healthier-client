@@ -52,4 +52,9 @@ public class DoctorController {
 
         repository.save(editDoctor);
     }
-}
+
+    @DeleteMapping("/api/inactivateDoctor")
+    void inactivateDoctor(@RequestBody Doctor doctor) {
+        repository.changeDoctorState(doctor.isAtivo(), doctor.getId());
+    }
+ }

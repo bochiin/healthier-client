@@ -33,4 +33,7 @@ public class PatientService {
         return repository.save(patient);
     }
 
+    public List<Patient> findAll() {
+        return Streamable.of(repository.findAll()).toList();
+    }
 }

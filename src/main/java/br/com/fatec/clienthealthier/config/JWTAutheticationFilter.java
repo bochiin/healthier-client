@@ -59,6 +59,7 @@ public class JWTAutheticationFilter extends UsernamePasswordAuthenticationFilter
                 userDetails.user().getSurname(),
                 userDetails.getUsername(),
                 userDetails.user().getUserType().name(),
+                userDetails.user().isAtivo(),
                 token
         );
 
