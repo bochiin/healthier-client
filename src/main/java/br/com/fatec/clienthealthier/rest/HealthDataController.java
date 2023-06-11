@@ -31,7 +31,7 @@ public class HealthDataController {
         return service.getLastMinutesECGRecord(email, 5);
     }
 
-    @PostMapping("/api/saveECGRecord")
+    @PostMapping("/api/saveWeight")
     void saveWeight(@RequestBody Weight weight) {
         service.saveWeight(weight);
     }
@@ -41,7 +41,7 @@ public class HealthDataController {
         return service.getSleepPeriodRecords(idPatient, start, end);
     }
 
-    @PostMapping("/api/saveECGRecord")
+    @PostMapping("/api/saveSleepPeriod")
     void saveSleepPeriod(@RequestBody SleepPeriod sleepPeriod) {
         service.saveSleepPeriod(sleepPeriod);
     }
