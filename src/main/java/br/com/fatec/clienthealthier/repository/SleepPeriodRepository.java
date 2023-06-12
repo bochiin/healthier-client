@@ -11,4 +11,5 @@ public interface SleepPeriodRepository extends CrudRepository<SleepPeriod, Long>
 
     List<SleepPeriod> findAllByPatientAndDateBetween(Patient patient, LocalDateTime start, LocalDateTime end);
 
+    List<SleepPeriod> findByPatientId(Long id);
 }

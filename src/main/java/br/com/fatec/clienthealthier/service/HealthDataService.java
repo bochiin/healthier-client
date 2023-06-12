@@ -15,7 +15,6 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class HealthDataService {
@@ -90,4 +89,7 @@ public class HealthDataService {
         return (Patient) userService.findUserByEmail(dataHealth.getPatient().getEmail());
     }
 
+    public List<SleepPeriod> getSleepPeriodRecords(String idPatient) {
+        return sleepPeriodRepository.findByPatientId(Long.valueOf(idPatient));
+    }
 }

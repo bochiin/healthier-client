@@ -36,14 +36,20 @@ public class HealthDataController {
         service.saveWeight(weight);
     }
 
-    @GetMapping("/api/getSleepPeriodRecords/{idPatient}")
-    List<SleepPeriod> getSleepPeriodRecords(@PathVariable(name = "idPatient") String idPatient, LocalDateTime start, LocalDateTime end) {
-        return service.getSleepPeriodRecords(idPatient, start, end);
-    }
+//    @GetMapping("/api/getSleepPeriodRecords/{idPatient}")
+//    List<SleepPeriod> getSleepPeriodRecords(@PathVariable(name = "idPatient") String idPatient, LocalDateTime start, LocalDateTime end) {
+//        return service.getSleepPeriodRecords(idPatient, start, end);
+//    }
 
     @PostMapping("/api/saveSleepPeriod")
     void saveSleepPeriod(@RequestBody SleepPeriod sleepPeriod) {
         service.saveSleepPeriod(sleepPeriod);
+    }
+
+
+    @GetMapping("/api/getSleepPeriodRecords/{idPatient}")
+    List<SleepPeriod> getSleepPeriodRecords(@PathVariable(name = "idPatient") String idPatient) {
+        return service.getSleepPeriodRecords(idPatient);
     }
 
 
