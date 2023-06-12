@@ -37,11 +37,11 @@ public class HealthDataService {
     }
 
     @Transactional
-    public void saveECG(List<ECG> ecgRecords){
+    public Iterable<ECG> saveECG(List<ECG> ecgRecords){
         Patient patient = userService.findPatientByEmail(ecgRecords.get(0).getPatient().getEmail());
         ecgRecords.forEach(ecgRecord -> ecgRecord.setPatient(patient));
 
-        ecgRepository.saveAll(ecgRecords);
+        return ecgRepository.saveAll(ecgRecords);
     }
 
     @Transactional
@@ -53,15 +53,15 @@ public class HealthDataService {
     }
 
     @Transactional
-    public void saveWeight(Weight weight) {
+    public Weight saveWeight(Weight weight) {
         weight.setPatient(getPatientOfDataHealthRecord(weight));
-        weightRepository.save(weight);
+        return weightRepository.save(weight);
     }
 
     @Transactional
-    public void saveSleepPeriod(SleepPeriod sleepPeriod) {
+    public SleepPeriod saveSleepPeriod(SleepPeriod sleepPeriod) {
         sleepPeriod.setPatient(getPatientOfDataHealthRecord(sleepPeriod));
-        sleepPeriodRepository.save(sleepPeriod);
+        return sleepPeriodRepository.save(sleepPeriod);
     }
 
     public List<ECG> getLastMinutesECGRecord(User user, int minutes){
