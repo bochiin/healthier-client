@@ -1,16 +1,15 @@
 package br.com.fatec.clienthealthier.rest;
 
-import br.com.fatec.clienthealthier.model.Doctor;
-import br.com.fatec.clienthealthier.model.User;
 import br.com.fatec.clienthealthier.model.health.ECG;
 import br.com.fatec.clienthealthier.model.health.SleepPeriod;
 import br.com.fatec.clienthealthier.model.health.Weight;
 import br.com.fatec.clienthealthier.service.HealthDataService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 public class HealthDataController {
@@ -22,8 +21,9 @@ public class HealthDataController {
     }
 
     @PostMapping("/api/saveECGRecord")
-    void saveECGRecord(@RequestBody List<ECG> ecgData) {
-        service.saveECG(ecgData);
+    ResponseEntity<Iterable<ECG>> saveECGRecord(@RequestBody List<ECG> ecgData) {
+        Iterable<ECG> ecgRecordsSaved = service.saveECG(ecgData);
+        return ResponseEntity.status(HttpStatus.CREATED).body(ecgRecordsSaved);
     }
 
     @GetMapping("/api/getLast5MinutesECGRecord")
@@ -32,8 +32,9 @@ public class HealthDataController {
     }
 
     @PostMapping("/api/saveWeight")
-    void saveWeight(@RequestBody Weight weight) {
-        service.saveWeight(weight);
+    ResponseEntity<Weight> saveWeight(@RequestBody Weight weight) {
+        Weight weightSaved = service.saveWeight(weight);
+        return ResponseEntity.status(HttpStatus.CREATED).body(weightSaved);
     }
 
 //    @GetMapping("/api/getSleepPeriodRecords/{idPatient}")
@@ -42,8 +43,9 @@ public class HealthDataController {
 //    }
 
     @PostMapping("/api/saveSleepPeriod")
-    void saveSleepPeriod(@RequestBody SleepPeriod sleepPeriod) {
-        service.saveSleepPeriod(sleepPeriod);
+    ResponseEntity<SleepPeriod> saveSleepPeriod(@RequestBody SleepPeriod sleepPeriod) {
+        SleepPeriod sleepPeriodSaved = service.saveSleepPeriod(sleepPeriod);
+        return ResponseEntity.status(HttpStatus.CREATED).body(sleepPeriodSaved);
     }
 
 

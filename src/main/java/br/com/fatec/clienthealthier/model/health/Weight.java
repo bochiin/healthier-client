@@ -14,7 +14,7 @@ import lombok.NoArgsConstructor;
 @PrimaryKeyJoinColumn(name = "wgt_dth_id")
 public class Weight extends DataHealth {
 
-    @Column(name = "wgt_kilograms", columnDefinition="Decimal(3,2)", nullable = false)
+    @Column(name = "wgt_kilograms", columnDefinition="Decimal(5,2)", nullable = false)
     private double kilograms;
 
 }
