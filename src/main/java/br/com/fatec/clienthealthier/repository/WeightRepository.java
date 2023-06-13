@@ -11,4 +11,5 @@ public interface WeightRepository extends CrudRepository<Weight, Long> {
 
     List<Weight> findAllByPatientAndDateBetween(Patient patient, LocalDateTime start, LocalDateTime end);
 
+    List<Weight> findAllByPatient(Patient patient);
 }
