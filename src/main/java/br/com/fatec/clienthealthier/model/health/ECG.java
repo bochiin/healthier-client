@@ -25,9 +25,9 @@ public class ECG extends DataHealth {
     private BigDecimal rate;
 
     @Column(name="ecg_time", nullable = false)
-    private LocalTime time;
+    private long time;
 
-    public ECG(BigDecimal rate, LocalTime time, Patient patient) {
+    public ECG(BigDecimal rate, long time, Patient patient) {
         this.rate = rate;
         this.time = time;
 

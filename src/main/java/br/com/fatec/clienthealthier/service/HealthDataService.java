@@ -14,6 +14,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.time.Month;
 import java.util.List;
 
 @Service
@@ -78,6 +79,11 @@ public class HealthDataService {
     public List<SleepPeriod> getSleepPeriodRecords(String idPatient, LocalDateTime start, LocalDateTime end) {
         Patient patient = patientService.findById(Long.valueOf(idPatient));
         return sleepPeriodRepository.findAllByPatientAndDateBetween(patient, start, end);
+    }
+
+    public List<Weight> getWeight(String idPatient) {
+        Patient patient = patientService.findById(Long.valueOf(idPatient));
+        return weightRepository.findAllByPatient(patient);
     }
 
     public List<Weight> getWeightRecords(String idPatient, LocalDateTime start, LocalDateTime end) {

@@ -37,6 +37,11 @@ public class HealthDataController {
         return ResponseEntity.status(HttpStatus.CREATED).body(weightSaved);
     }
 
+    @GetMapping("/api/getWeight/{idPatient}")
+    List<Weight> getWeight(@PathVariable(name = "idPatient") String idPatient) {
+        return service.getWeight(idPatient);
+    }
+
 //    @GetMapping("/api/getSleepPeriodRecords/{idPatient}")
 //    List<SleepPeriod> getSleepPeriodRecords(@PathVariable(name = "idPatient") String idPatient, LocalDateTime start, LocalDateTime end) {
 //        return service.getSleepPeriodRecords(idPatient, start, end);
