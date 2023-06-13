@@ -7,10 +7,7 @@ import br.com.fatec.clienthealthier.repository.AssociationDoctorPatientRepositor
 import br.com.fatec.clienthealthier.repository.DoctorRepository;
 import br.com.fatec.clienthealthier.repository.PatientRepository;
 import org.springframework.data.util.Streamable;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -43,5 +40,10 @@ public class AssociationDoctorPatientController {
     @GetMapping("/api/associationDoctorPatient")
     List<AssociationDoctorPatient> getAllAssociations() {
         return Streamable.of(repository.findAll()).toList();
+    }
+
+    @GetMapping("/api/associationsDoctor/{id}")
+    List<AssociationDoctorPatient> getAssociationsByDoctor(@PathVariable Long id) {
+        return repository.findByDoctorId(id);
     }
 }

@@ -3,10 +3,7 @@ package br.com.fatec.clienthealthier.rest;
 import br.com.fatec.clienthealthier.model.Doctor;
 import br.com.fatec.clienthealthier.model.Patient;
 import br.com.fatec.clienthealthier.service.PatientService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -30,6 +27,12 @@ public class PatientController {
     @GetMapping("/api/patients")
     List<Patient> getAllPatients() {
         return patientService.findAll();
+    }
+
+    @GetMapping("/api/patient/{id}")
+    Patient getPatientById(@PathVariable Long id) {
+
+        return patientService.findById(id);
     }
 
 }

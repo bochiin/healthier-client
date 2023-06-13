@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
+import java.util.Comparator;
 import java.util.List;
 
 @RestController
@@ -51,7 +52,9 @@ public class HealthDataController {
 
     @GetMapping("/api/getSleepPeriodRecords/{idPatient}")
     List<SleepPeriod> getSleepPeriodRecords(@PathVariable(name = "idPatient") String idPatient) {
-        return service.getSleepPeriodRecords(idPatient);
+        return service.getSleepPeriodRecords(idPatient).stream()
+                .sorted(Comparator.comparing(SleepPeriod::getDateStart))
+                .toList();
     }
 
 
