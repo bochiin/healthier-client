@@ -25,11 +25,11 @@ public class Chat {
 
     @OneToOne
     @JoinColumn(name = "cht_doctor_id")
-    private User doctor;
+    private Doctor doctor;
 
     @OneToOne
     @JoinColumn(name = "cht_patient_id")
-    private User pacient;
+    private Patient pacient;
 
     @OneToMany(mappedBy = "chat", orphanRemoval = true)
     @JsonManagedReference
