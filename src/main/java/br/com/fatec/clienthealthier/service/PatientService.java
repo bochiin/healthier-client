@@ -40,11 +40,11 @@ public class PatientService {
     public Patient updatePassword(Patient patient, String oldPassword, String newPassword){
         Patient patientBase = findById(patient.getId());
 
-        if (!passwordEncoder.encode(oldPassword).equals(patientBase.getPassword()))
+        if (!passwordEncoder.matches(oldPassword, patientBase.getPassword()))
             throw new UserValidationException("Senha antiga inválida");
 
         userService.validatePassword(newPassword);
-        patientBase.setPassword(newPassword);
+        patientBase.setPassword(passwordEncoder.encode(newPassword));
         return save(patientBase);
     }
 
