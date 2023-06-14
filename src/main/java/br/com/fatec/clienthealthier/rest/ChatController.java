@@ -4,6 +4,10 @@ package br.com.fatec.clienthealthier.rest;
 import br.com.fatec.clienthealthier.model.Chat;
 import br.com.fatec.clienthealthier.model.Message;
 import br.com.fatec.clienthealthier.service.ChatService;
+import org.springframework.messaging.handler.annotation.DestinationVariable;
+import org.springframework.messaging.handler.annotation.MessageMapping;
+import org.springframework.messaging.handler.annotation.Payload;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -11,8 +15,11 @@ public class ChatController {
 
     private final ChatService chatService;
 
-    public ChatController(ChatService chatService) {
+    private SimpMessagingTemplate simpMessagingTemplate;
+
+    public ChatController(ChatService chatService, SimpMessagingTemplate simpMessagingTemplate) {
         this.chatService = chatService;
+        this.simpMessagingTemplate = simpMessagingTemplate;
     }
 
     @GetMapping("/api/chat")
@@ -26,9 +33,13 @@ public class ChatController {
         return chatService.createChat(chat);
     }
 
-    @PostMapping("/api/message")
-    public Message createMessage(@RequestBody Message message) {
-        return chatService.createMessage(message);
+    @MessageMapping("/sendMessage/{to}")
+    public void createMessage(@DestinationVariable String to, @Payload Message messageJson) {
+
+        chatService.createMessage(messageJson);
+
+        simpMessagingTemplate.convertAndSend("/chat/messages/" + to, messageJson);
     }
+
 
 }
