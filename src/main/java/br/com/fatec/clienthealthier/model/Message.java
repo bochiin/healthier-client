@@ -6,6 +6,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDateTime;
+
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
@@ -22,6 +24,9 @@ public class Message {
 
     @Column(name = "msg_content")
     private String content;
+
+    @Column(name = "msg_time_sent")
+    private LocalDateTime timeSent;
 
     @OneToOne
     @JoinColumn(name = "msg_usr_sent_id")

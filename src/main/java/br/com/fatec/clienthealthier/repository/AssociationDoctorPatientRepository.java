@@ -11,4 +11,8 @@ public interface AssociationDoctorPatientRepository extends CrudRepository<Assoc
 
     @Query("SELECT a FROM AssociationDoctorPatient a WHERE a.doctor.id = :id")
     List<AssociationDoctorPatient> findByDoctorId(@Param("id") Long id);
+
+    @Query("SELECT a FROM AssociationDoctorPatient a WHERE a.patient.id = :id")
+    AssociationDoctorPatient findByPatientId(@Param("id") Long id);
+
 }

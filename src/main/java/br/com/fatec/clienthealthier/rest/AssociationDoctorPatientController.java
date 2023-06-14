@@ -46,4 +46,9 @@ public class AssociationDoctorPatientController {
     List<AssociationDoctorPatient> getAssociationsByDoctor(@PathVariable Long id) {
         return repository.findByDoctorId(id);
     }
+
+    @GetMapping("/api/associationPatient/{idPatient}")
+    AssociationDoctorPatient getAssociationsByPatient(@PathVariable Long idPatient) {
+        return repository.findByPatientId(idPatient);
+    }
 }
