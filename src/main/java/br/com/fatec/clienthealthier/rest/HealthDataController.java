@@ -27,9 +27,9 @@ public class HealthDataController {
         return ResponseEntity.status(HttpStatus.CREATED).body(ecgRecordsSaved);
     }
 
-    @GetMapping("/api/getLast5MinutesECGRecord")
-    List<ECG> getLast5MinutesECGRecord(@RequestParam String email) {
-        return service.getLastMinutesECGRecord(email, 5);
+    @GetMapping("/api/getECGLastHour/{idPatient}")
+    List<ECG> getECGLastHour(@PathVariable(name = "idPatient") String idPatient) {
+        return service.getECGLastHour(Long.valueOf(idPatient));
     }
 
     @PostMapping("/api/saveWeight")

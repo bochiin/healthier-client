@@ -64,16 +64,8 @@ public class HealthDataService {
         return sleepPeriodRepository.save(sleepPeriod);
     }
 
-    public List<ECG> getLastMinutesECGRecord(User user, int minutes){
-        Patient patient = (Patient) userService.findUserByEmail(user.getEmail());
-
-        return ecgRepository.findAllByPatientAndDateAfter(patient, LocalDateTime.now().minusMinutes(minutes));
-    }
-
-    public List<ECG> getLastMinutesECGRecord(String email, int minutes){
-        Patient patient = (Patient) userService.findUserByEmail(email);
-
-        return ecgRepository.findAllByPatientAndDateAfter(patient, LocalDateTime.now().minusMinutes(minutes));
+    public List<ECG> getECGLastHour(Long idPatient){
+        return ecgRepository.findAllByPatientIdAndDateAfter(idPatient, LocalDateTime.now().minusHours(1));
     }
 
     public List<SleepPeriod> getSleepPeriodRecords(String idPatient, LocalDateTime start, LocalDateTime end) {
