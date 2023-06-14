@@ -3,6 +3,8 @@ package br.com.fatec.clienthealthier.rest;
 import br.com.fatec.clienthealthier.model.Doctor;
 import br.com.fatec.clienthealthier.model.Patient;
 import br.com.fatec.clienthealthier.service.PatientService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,6 +25,10 @@ public class PatientController {
         patientService.save(editPatient);
     }
 
+    @PutMapping("/api/updatePasswordPatient/{oldPassword}/{newPassword}")
+    void updatePasswordPatient(@RequestBody Patient patient, @PathVariable String oldPassword, @PathVariable String newPassword) {
+        patientService.updatePassword(patient, oldPassword, newPassword);
+    }
 
     @GetMapping("/api/patients")
     List<Patient> getAllPatients() {
