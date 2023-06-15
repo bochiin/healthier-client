@@ -27,6 +27,11 @@ public class ChatController {
         return chatService.findChatByDoctorAndPacient(Long.parseLong(doctor_id), Long.parseLong(pacient_id));
     }
 
+    @GetMapping("/api/chatFindCreate/{doctorId}/{patientId}")
+    public Chat findCreateChatByDoctorAndPacientId(@PathVariable String doctorId, @PathVariable String patientId) {
+        return chatService.findCreateChatByDoctorAndPacient(Long.parseLong(doctorId), Long.parseLong(patientId));
+    }
+
 
     @PostMapping("/api/chat")
     public Chat createChat(@RequestBody Chat chat) {

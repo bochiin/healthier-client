@@ -1,7 +1,9 @@
 package br.com.fatec.clienthealthier.service;
 
 import br.com.fatec.clienthealthier.model.Chat;
+import br.com.fatec.clienthealthier.model.Doctor;
 import br.com.fatec.clienthealthier.model.Message;
+import br.com.fatec.clienthealthier.model.Patient;
 import br.com.fatec.clienthealthier.repository.ChatRepository;
 import br.com.fatec.clienthealthier.repository.MessageRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,6 +25,25 @@ public class ChatService {
 
     public Chat findChatByDoctorAndPacient(Long doctor_id, Long pacient_id) {
         return chatRepository.findChatByDoctorAndPacient(doctor_id, pacient_id);
+    }
+
+    public Chat findCreateChatByDoctorAndPacient(Long doctor_id, Long pacient_id) {
+        Chat chatDataBase = chatRepository.findChatByDoctorAndPacient(doctor_id, pacient_id);
+
+        if (chatDataBase != null)
+            return chatDataBase;
+
+        Doctor doctor = new Doctor();
+        doctor.setId(doctor_id);
+
+        Patient patient = new Patient();
+        patient.setId(pacient_id);
+
+        Chat newChat = new Chat();
+        newChat.setDoctor(doctor);
+        newChat.setPacient(patient);
+
+        return createChat(newChat);
     }
 
     public Chat createChat(Chat chat) {
